@@ -12,6 +12,7 @@ const reasons = [
 export default function Home() {
   return (
     <>
+      <title>{`${business.name} | Dog Grooming in ${business.address.city}, ${business.address.state}`}</title>
       <section className="hero">
         <div className="container">
           <p className="eyebrow">Dog grooming in {business.address.city}, {business.address.state}</p>
@@ -50,7 +51,7 @@ export default function Home() {
             ))}
           </div>
           <p className="center">
-            <Link to="/services" className="text-link">View full price list →</Link>
+            <Link to="/services" className="text-link">View full price list <span aria-hidden="true">→</span></Link>
           </p>
         </div>
       </section>
