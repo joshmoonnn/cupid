@@ -29,4 +29,15 @@ describe('Cupid Doggie Spa site', () => {
       'tel:6572175109',
     );
   });
+
+  it('gives each page its own title', () => {
+    renderAt('/contact');
+    expect(document.title).toBe('Contact Us | Cupid Doggie Spa');
+  });
+
+  it('keeps all content inside landmarks', () => {
+    renderAt('/');
+    expect(screen.getByRole('complementary', { name: /announcement/i })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: /pages/i })).toBeInTheDocument();
+  });
 });

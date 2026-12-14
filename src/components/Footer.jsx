@@ -12,18 +12,21 @@ export default function Footer() {
           <p>{business.tagline}</p>
         </div>
         <div>
-          <p className="footer-heading">Visit</p>
+          <h2 className="footer-heading">Visit</h2>
           <p>
             {street}
             <br />
             {city}, {state} {zip}
           </p>
           <p>
-            <a href={business.phoneHref}>{business.phone}</a>
+            <a href={business.phoneHref}>
+              <span className="sr-only">Call </span>
+              {business.phone}
+            </a>
           </p>
         </div>
-        <div>
-          <p className="footer-heading">Pages</p>
+        <nav aria-labelledby="footer-pages-heading">
+          <h2 className="footer-heading" id="footer-pages-heading">Pages</h2>
           <ul className="footer-links">
             {navLinks.map((l) => (
               <li key={l.to}>
@@ -31,7 +34,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       </div>
       <p className="footer-copy">
         © {new Date().getFullYear()} {business.name}. All rights reserved.
