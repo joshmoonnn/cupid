@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" aria-label={`${business.name} home`}>
           <img src="/paw.svg" alt="" width="28" height="28" />
           {business.name}
         </Link>
