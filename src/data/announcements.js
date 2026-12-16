@@ -15,11 +15,6 @@ export const announcements = [
     start: '2026-12-16',
     end: '2026-12-25',
   },
-  {
-    message: 'Holiday appointments fill fast. Call (657) 217-5109 to book early!',
-    start: '2026-12-16',
-    end: '2026-12-23',
-  },
 ];
 
 // Returns the announcements that should show on the given day.
