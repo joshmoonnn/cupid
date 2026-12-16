@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { business } from '../data/business.js';
 import { services } from '../data/services.js';
 import CallToBook from '../components/CallToBook.jsx';
+import Seo from '../components/Seo.jsx';
 
 const reasons = [
   { title: 'Gentle handling', text: 'Calm, patient care so every pup feels safe and relaxed.' },
@@ -10,13 +11,19 @@ const reasons = [
 ];
 
 export default function Home() {
+  const { street, city, state } = business.address;
   return (
     <>
-      <title>{`${business.name} | Dog Grooming in ${business.address.city}, ${business.address.state}`}</title>
+      <Seo
+        title={`${business.name} | Dog Grooming in ${city}, Orange County, ${state}`}
+        description={business.description}
+      />
       <section className="hero">
         <div className="container">
-          <p className="eyebrow">Dog grooming in {business.address.city}, {business.address.state}</p>
-          <h1>Welcome to {business.name}</h1>
+          <h1>
+            <span className="eyebrow">Dog grooming in {city}, {state}</span>
+            Welcome to {business.name}
+          </h1>
           <p className="hero-sub">{business.tagline}</p>
           <div className="hero-actions">
             <a className="btn" href={business.phoneHref}>Call to Book</a>
@@ -27,7 +34,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Why pet parents choose us</h2>
+          <h2 className="section-title">Why {city} and OC pet parents choose us</h2>
           <div className="card-grid">
             {reasons.map((r) => (
               <div className="card" key={r.title}>
@@ -36,12 +43,19 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="intro center">
+            Looking for a dog groomer near you? {business.name} is on {street} in {city}, right on
+            the Orange County and LA County line. Pet parents from all over North OC visit us,
+            including Fullerton, Brea, Buena Park, and Yorba Linda, along with neighbors from
+            Whittier and La Mirada. From small breeds to big fluffy coats, we groom every dog by
+            hand with plenty of patience.
+          </p>
         </div>
       </section>
 
       <section className="section section-tint">
         <div className="container">
-          <h2 className="section-title">Our services</h2>
+          <h2 className="section-title">Our dog grooming services</h2>
           <div className="card-grid">
             {services.map((s) => (
               <div className="card" key={s.name}>

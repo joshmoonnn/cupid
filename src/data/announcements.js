@@ -1,0 +1,29 @@
+// Seasonal announcements for the banner at the top of every page.
+//
+// Each one shows automatically from its start date to its end date (both included),
+// then disappears on its own. Dates are 'YYYY-MM-DD'. Visitors can close the banner
+// with the ✕ button; a new or changed message shows again.
+//
+// To add one, copy a block, change the text and dates, and save. Old ones can stay
+// in the list (they just stop showing) or be deleted.
+// When no announcement is showing, the banner shows the "Reservations by phone" line
+// from business.js instead.
+
+export const announcements = [
+  {
+    message: 'Closed Dec 24 and 25. Happy holidays from Cupid Doggie Spa!',
+    start: '2026-12-15',
+    end: '2026-12-25',
+  },
+];
+
+// Today's date in La Habra ('YYYY-MM-DD'), whatever time zone the visitor is in.
+export function shopDate(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
+}
+
+// Returns the announcements that should show on the given day.
+export function activeAnnouncements(list = announcements, now = new Date()) {
+  const today = shopDate(now);
+  return list.filter((a) => a.start <= today && today <= a.end);
+}
