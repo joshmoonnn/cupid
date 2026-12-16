@@ -1,11 +1,18 @@
 import PageHeader from '../components/PageHeader.jsx';
-import { business } from '../data/business.js';
+import SocialLinks from '../components/SocialLinks.jsx';
+import { business, formatHours } from '../data/business.js';
 
 export default function Contact() {
   const { street, city, state, zip } = business.address;
   return (
     <>
-      <PageHeader title="Contact Us">We would love to hear from you.</PageHeader>
+      <PageHeader
+        title="Contact Us"
+        seoTitle="Contact & Hours | Cupid Doggie Spa, La Habra Dog Grooming"
+        description="Call (657) 217-5109 to book dog grooming at Cupid Doggie Spa, 169 E Imperial Hwy, La Habra, CA. Open Mon, Tue and Thu to Sat, 8 AM to 5 PM."
+      >
+        We would love to hear from you.
+      </PageHeader>
       <section className="section">
         <div className="container contact-grid">
           <div className="card">
@@ -29,12 +36,17 @@ export default function Contact() {
             <h2>Hours</h2>
             <ul className="hours">
               {business.hours.map((h) => (
-                <li key={h.days}>
-                  <span>{h.days}</span>
-                  <span>{h.time}</span>
+                <li key={h.day} className={h.open ? undefined : 'closed'}>
+                  <span>{h.day}</span>
+                  <span>{formatHours(h)}</span>
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="card">
+            <h2>Follow us</h2>
+            <p>See our latest grooms and read what other pet parents say.</p>
+            <SocialLinks className="social-cards" showHandle />
           </div>
         </div>
       </section>

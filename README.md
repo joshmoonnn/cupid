@@ -30,7 +30,7 @@ Other commands:
 ```
 src/
   data/            <- edit business info here (no React knowledge needed)
-    business.js      phone, address, hours, announcement banner
+    business.js      phone, address, hours, Instagram/Yelp links, announcement banner
     services.js      services, prices, add-ons
     gallery.js       list of gallery photos
     navigation.js    menu links
@@ -41,7 +41,17 @@ public/            <- images and files served as-is (put photos in public/galler
 netlify.toml       <- Netlify build settings
 ```
 
-Placeholders to replace are marked `TODO` (hours, prices, About text).
+Placeholders to replace are marked `TODO` (prices, About text).
+
+### Search engines (SEO)
+
+- Each page sets its own Google title and description in its `<PageHeader>` (or `<Seo>` on Home).
+- `seo-plugin.js` builds Google business info (JSON-LD: name, address, phone, hours,
+  Instagram/Yelp), `sitemap.xml` and `robots.txt` from `src/data`, so changing hours in
+  `business.js` updates everything.
+- The sitemap uses Netlify's site address automatically. To build it for another address,
+  run `SITE_URL=https://example.com npm run build`.
+- After deploying, submit `https://<your-site>/sitemap.xml` in Google Search Console.
 
 ### Add gallery photos
 

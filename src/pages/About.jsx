@@ -5,7 +5,13 @@ import { business } from '../data/business.js';
 export default function About() {
   return (
     <>
-      <PageHeader title="About Us" />
+      <PageHeader
+        title="About Us"
+        seoTitle="About Cupid Doggie Spa | Local Dog Groomer in La Habra, CA"
+        description="Meet Cupid Doggie Spa, a local dog grooming spa in La Habra, CA where every pup is groomed by hand with patience and care."
+      >
+        Your neighborhood dog grooming spa in {business.address.city}.
+      </PageHeader>
       <section className="section">
         <div className="container narrow prose">
           {/* TODO: replace with the real story of the business */}

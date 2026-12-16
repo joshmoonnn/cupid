@@ -130,6 +130,8 @@ main:focus { outline: none; }
   text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px;
 }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin-bottom: 16px; }
+.hero h1 .eyebrow { display: block; font-family: var(--font-body); line-height: 1.6; }
+.intro { max-width: 680px; margin: 40px auto 0; color: #444; font-size: 1.05rem; }
 .hero-sub { color: var(--muted); font-size: 1.15rem; max-width: 520px; margin: 0 auto 32px; }
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
@@ -205,6 +207,26 @@ main:focus { outline: none; }
 .hours { list-style: none; padding: 0; }
 .hours li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--blush-border); }
 .hours li:last-child { border-bottom: 0; }
+.hours li span:last-child { white-space: nowrap; }
+.hours li.closed span:last-child { color: var(--muted); }
+
+/* ---------- Social links ---------- */
+.social-links { list-style: none; padding: 0; display: flex; gap: 10px; margin-top: 16px; }
+.social-links a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px;
+}
+.footer .social-links a:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+.social-cards { list-style: none; padding: 0; display: grid; gap: 10px; }
+.social-cards a {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--blush-border); border-radius: 12px;
+  text-decoration: none; color: var(--plum); transition: background 0.15s;
+}
+.social-cards a:hover { background: var(--blush); }
+.social-cards svg { flex-shrink: 0; color: var(--rose-text); }
+.social-name { display: block; font-weight: 600; }
+.social-handle { display: block; font-size: 0.85rem; color: var(--muted); }
 
 /* ---------- Footer ---------- */
 .footer { background: #2a0b17; color: #f4e6ec; padding: 48px 0 24px; font-size: 0.92rem; }
