@@ -82,6 +82,19 @@ main:focus { outline: none; }
   font-weight: 500;
   padding: 8px 16px;
 }
+.announcement-seasonal {
+  background: var(--rose-text);
+  position: relative;
+  padding: 8px 48px;
+}
+.announcement ul { list-style: none; padding: 0; }
+.announcement-close {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: transparent; color: #fff; font-size: 0.9rem; cursor: pointer;
+}
+.announcement-close:hover { background: rgba(255, 255, 255, 0.15); }
+.announcement-close:focus-visible { outline-color: #fff; }
 .navbar {
   position: sticky; top: 0; z-index: 100;
   background: #fff;

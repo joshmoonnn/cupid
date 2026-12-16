@@ -3,6 +3,8 @@ import { MemoryRouter } from 'react-router';
 import App from './App.jsx';
 import { formatTime, hoursSummary } from './data/business.js';
 import { structuredData } from '../seo-plugin.js';
+import { activeAnnouncements } from './data/announcements.js';
+import { fireEvent } from '@testing-library/react';
 
 const renderAt = (path) =>
   render(
@@ -66,6 +68,34 @@ describe('Cupid Doggie Spa site', () => {
   it('marks the 404 page as noindex', () => {
     renderAt('/no-such-page');
     expect(document.querySelector('meta[name="robots"]').content).toBe('noindex');
+  });
+});
+
+describe('announcements', () => {
+  const list = [
+    { message: 'Closed Dec 24 and 25', start: '2026-12-16', end: '2026-12-25' },
+    { message: 'Book early', start: '2026-12-16', end: '2026-12-23' },
+  ];
+  const day = (d) => new Date(2026, 11, d, 12);
+
+  it('shows announcements only between their start and end dates', () => {
+    expect(activeAnnouncements(list, new Date(2026, 11, 15, 12))).toEqual([]);
+    expect(activeAnnouncements(list, day(16))).toHaveLength(2);
+    expect(activeAnnouncements(list, day(24)).map((a) => a.message)).toEqual(['Closed Dec 24 and 25']);
+    expect(activeAnnouncements(list, day(25))).toHaveLength(1);
+    expect(activeAnnouncements(list, day(26))).toEqual([]);
+  });
+
+  it('can be closed, then shows the phone reminder', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(day(20));
+    localStorage.clear();
+    renderAt('/');
+    const bar = screen.getByRole('complementary', { name: /announcement/i });
+    expect(bar).toHaveTextContent(/closed dec 24 and 25/i);
+    fireEvent.click(screen.getByRole('button', { name: /close announcement/i }));
+    expect(bar).toHaveTextContent(/reservations by phone only/i);
+    vi.useRealTimers();
   });
 });
 

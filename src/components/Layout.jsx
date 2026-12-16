@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
-import { business } from '../data/business.js';
+import AnnouncementBar from './AnnouncementBar.jsx';
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -23,9 +23,7 @@ export default function Layout() {
   return (
     <div className="site">
       <a className="skip-link" href="#main">Skip to content</a>
-      <aside className="announcement" aria-label="Announcement">
-        {business.announcement}
-      </aside>
+      <AnnouncementBar />
       <Navbar />
       <main id="main" tabIndex={-1} ref={mainRef}>
         <Outlet />

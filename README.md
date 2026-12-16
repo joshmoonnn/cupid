@@ -30,7 +30,8 @@ Other commands:
 ```
 src/
   data/            <- edit business info here (no React knowledge needed)
-    business.js      phone, address, hours, Instagram/Yelp links, announcement banner
+    business.js      phone, address, hours, Instagram/Yelp links, everyday banner line
+    announcements.js seasonal banner messages with start and end dates
     services.js      services, prices, add-ons
     gallery.js       list of gallery photos
     navigation.js    menu links
@@ -42,6 +43,13 @@ netlify.toml       <- Netlify build settings
 ```
 
 Placeholders to replace are marked `TODO` (prices, About text).
+
+### Holiday and seasonal announcements
+
+Edit `src/data/announcements.js`. Each entry has a `message`, a `start` and an `end`
+date (`'YYYY-MM-DD'`, both included). It shows at the top of every page between those
+dates and hides itself afterwards. Visitors can close it with ✕. When nothing is
+scheduled, the banner shows the "Reservations by phone" line from `business.js`.
 
 ### Search engines (SEO)
 
