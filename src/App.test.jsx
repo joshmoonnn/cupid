@@ -76,10 +76,12 @@ describe('announcements', () => {
     { message: 'Closed Dec 24 and 25', start: '2026-12-16', end: '2026-12-25' },
     { message: 'Book early', start: '2026-12-16', end: '2026-12-23' },
   ];
-  const day = (d) => new Date(2026, 11, d, 12);
+  const day = (d) => new Date(Date.UTC(2026, 11, d, 20)); // noon in La Habra
 
   it('shows announcements only between their start and end dates', () => {
-    expect(activeAnnouncements(list, new Date(2026, 11, 15, 12))).toEqual([]);
+    expect(activeAnnouncements(list, day(15))).toEqual([]);
+    // 8:30 PM Dec 15 in La Habra is already Dec 16 in UTC: still Dec 15 for the shop.
+    expect(activeAnnouncements(list, new Date('2026-12-16T04:30:00Z'))).toEqual([]);
     expect(activeAnnouncements(list, day(16))).toHaveLength(2);
     expect(activeAnnouncements(list, day(24)).map((a) => a.message)).toEqual(['Closed Dec 24 and 25']);
     expect(activeAnnouncements(list, day(25))).toHaveLength(1);

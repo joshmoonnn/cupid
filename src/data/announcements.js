@@ -12,14 +12,18 @@
 export const announcements = [
   {
     message: 'Closed Dec 24 and 25. Happy holidays from Cupid Doggie Spa!',
-    start: '2026-12-16',
+    start: '2026-12-15',
     end: '2026-12-25',
   },
 ];
 
+// Today's date in La Habra ('YYYY-MM-DD'), whatever time zone the visitor is in.
+export function shopDate(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
+}
+
 // Returns the announcements that should show on the given day.
 export function activeAnnouncements(list = announcements, now = new Date()) {
-  const pad = (n) => String(n).padStart(2, '0');
-  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const today = shopDate(now);
   return list.filter((a) => a.start <= today && today <= a.end);
 }
