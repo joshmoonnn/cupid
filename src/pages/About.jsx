@@ -2,13 +2,15 @@ import PageHeader from '../components/PageHeader.jsx';
 import CallToBook from '../components/CallToBook.jsx';
 import { business } from '../data/business.js';
 
+const yelp = business.social.find((s) => s.name === 'Yelp');
+
 export default function About() {
   return (
     <>
       <PageHeader
         title="About Us"
         seoTitle="About Cupid Doggie Spa | Local Dog Groomer in La Habra, CA"
-        description="Meet Cupid Doggie Spa, a local dog grooming spa in La Habra, CA where every pup is groomed by hand with patience and care."
+        description="Meet Cupid Doggie Spa, a local dog grooming spa in La Habra serving North Orange County, where every pup is groomed by hand with patience and care."
       >
         Your neighborhood dog grooming spa in {business.address.city}.
       </PageHeader>
@@ -25,8 +27,18 @@ export default function About() {
           </p>
           <p>
             Whether your dog needs a full makeover or a quick freshen up, we would love to meet
-            you both.
+            you both. We are proud to be a small, local groomer serving La Habra and North Orange
+            County families.
           </p>
+          {yelp && (
+            <p>
+              Already a client? We would be grateful if you{' '}
+              <a className="text-link" href={yelp.url} target="_blank" rel="noopener noreferrer">
+                shared your experience on Yelp<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              . Reviews help other pet parents find us.
+            </p>
+          )}
         </div>
       </section>
       <CallToBook title="Come meet us" />

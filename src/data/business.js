@@ -6,7 +6,7 @@ export const business = {
   tagline: 'Gentle, professional grooming for your best friend.',
   // Default description for Google results and link previews.
   description:
-    'Cupid Doggie Spa offers gentle, professional dog grooming in La Habra, CA: full grooms, baths, nail trims and more. Call (657) 217-5109 to book.',
+    'Gentle, professional dog grooming in La Habra, serving North Orange County (OC): full grooms, baths, nail trims and more. Call (657) 217-5109 to book.',
   phone: '(657) 217-5109',
   phoneHref: 'tel:6572175109',
   address: {
@@ -15,6 +15,9 @@ export const business = {
     state: 'CA',
     zip: '90631',
   },
+  // Nearby cities for Google's business info. Listed in the Home page location paragraph too.
+  region: 'North Orange County',
+  areaServed: ['La Habra', 'Fullerton', 'Brea', 'Buena Park', 'Yorba Linda', 'La Habra Heights', 'Whittier', 'La Mirada'],
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=169+E+Imperial+Hwy+La+Habra+CA+90631',
   // Opening hours, one line per day. Use 24-hour times ('08:00', '17:00').

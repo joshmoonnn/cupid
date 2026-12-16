@@ -9,7 +9,7 @@ export default function Contact() {
       <PageHeader
         title="Contact Us"
         seoTitle="Contact & Hours | Cupid Doggie Spa, La Habra Dog Grooming"
-        description="Call (657) 217-5109 to book dog grooming at Cupid Doggie Spa, 169 E Imperial Hwy, La Habra, CA. Open Mon, Tue and Thu to Sat, 8 AM to 5 PM."
+        description="Book dog grooming in La Habra, Orange County: call (657) 217-5109. Cupid Doggie Spa, 169 E Imperial Hwy. Open Mon, Tue and Thu to Sat, 8 AM to 5 PM."
       >
         We would love to hear from you.
       </PageHeader>

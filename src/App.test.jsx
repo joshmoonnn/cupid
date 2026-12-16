@@ -91,5 +91,6 @@ describe('hours helpers', () => {
       'Monday', 'Tuesday', 'Thursday', 'Friday', 'Saturday',
     ]);
     expect(data.sameAs).toHaveLength(2);
+    expect(data.areaServed[0].name).toBe('Orange County, CA');
   });
 });

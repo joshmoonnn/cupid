@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div>
           <p className="footer-brand">{business.name}</p>
-          <p>Dog grooming in {city}, {state}. {business.tagline}</p>
+          <p>Dog grooming in {city}, {business.region}. {business.tagline}</p>
           <SocialLinks className="social-links" />
         </div>
         <div>

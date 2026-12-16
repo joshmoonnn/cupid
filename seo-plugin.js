@@ -4,6 +4,7 @@
 // - sitemap.xml and robots.txt listing every page.
 import { business } from './src/data/business.js';
 import { navLinks } from './src/data/navigation.js';
+import { services, addOns } from './src/data/services.js';
 
 export function structuredData(siteUrl) {
   const { street, city, state, zip } = business.address;
@@ -25,10 +26,19 @@ export function structuredData(siteUrl) {
       addressCountry: 'US',
     },
     hasMap: business.mapUrl,
-    areaServed: ['La Habra', 'La Habra Heights', 'Fullerton', 'Brea', 'Whittier', 'La Mirada'].map(
-      (name) => ({ '@type': 'City', name }),
-    ),
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Orange County, CA' },
+      ...business.areaServed.map((name) => ({ '@type': 'City', name: `${name}, CA` })),
+    ],
     knowsAbout: ['Dog grooming', 'Pet grooming', 'Dog bathing', 'Nail trimming', 'De-shedding'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Dog grooming services',
+      itemListElement: [...services, ...addOns].map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, serviceType: 'Dog grooming' },
+      })),
+    },
     openingHoursSpecification: openDays.map((h) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: `https://schema.org/${h.day}`,

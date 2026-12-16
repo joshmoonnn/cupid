@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Seo
-        title={`${business.name} | Dog Grooming in ${city}, ${state}`}
+        title={`${business.name} | Dog Grooming in ${city}, Orange County, ${state}`}
         description={business.description}
       />
       <section className="hero">
@@ -34,7 +34,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <h2 className="section-title">Why {city} pet parents choose us</h2>
+          <h2 className="section-title">Why {city} and OC pet parents choose us</h2>
           <div className="card-grid">
             {reasons.map((r) => (
               <div className="card" key={r.title}>
@@ -44,9 +44,11 @@ export default function Home() {
             ))}
           </div>
           <p className="intro center">
-            Looking for a dog groomer near you? {business.name} is on {street} in {city}, an easy
-            drive from Fullerton, Brea, Whittier, and La Mirada. From small breeds to big fluffy
-            coats, we groom every dog by hand with plenty of patience.
+            Looking for a dog groomer near you? {business.name} is on {street} in {city}, right on
+            the Orange County and LA County line. Pet parents from all over North OC visit us,
+            including Fullerton, Brea, Buena Park, and Yorba Linda, along with neighbors from
+            Whittier and La Mirada. From small breeds to big fluffy coats, we groom every dog by
+            hand with plenty of patience.
           </p>
         </div>
       </section>

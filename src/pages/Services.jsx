@@ -10,7 +10,7 @@ export default function Services() {
       <PageHeader
         title="Dog Grooming Services & Prices"
         seoTitle="Dog Grooming Services & Prices in La Habra | Cupid Doggie Spa"
-        description="Dog grooming prices at Cupid Doggie Spa in La Habra, CA: full grooms, bath and brush, puppy grooms, nail trims, teeth brushing and de-shedding."
+        description="Dog grooming prices at Cupid Doggie Spa in La Habra, Orange County: full grooms, bath and brush, puppy grooms, nail trims, teeth brushing and de-shedding."
       >
         Prices are starting prices by dog size. Final price depends on coat condition and temperament.
       </PageHeader>
