@@ -85,9 +85,25 @@ main:focus { outline: none; }
 .announcement-seasonal {
   background: var(--rose-text);
   position: relative;
-  padding: 8px 48px;
+  padding: 8px 48px 8px 0;
 }
-.announcement ul { list-style: none; padding: 0; }
+.ticker { overflow: hidden; }
+.ticker-track {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; width: max-content;
+  animation: ticker 60s linear infinite;
+}
+.ticker-track li { white-space: nowrap; padding-left: 64px; }
+.ticker-track li::before { content: '•'; margin-right: 16px; opacity: 0.7; }
+.announcement-seasonal:hover .ticker-track,
+.announcement-seasonal:focus-within .ticker-track { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .announcement-seasonal { padding: 8px 48px; }
+  .ticker-track { animation: none !important; width: auto; flex-direction: column; align-items: center; }
+  .ticker-track li { white-space: normal; padding-left: 0; }
+  .ticker-track li[aria-hidden] { display: none; }
+}
 .announcement-close {
   position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
   width: 32px; height: 32px; border: 0; border-radius: 50%;

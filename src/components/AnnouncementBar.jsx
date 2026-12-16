@@ -12,8 +12,9 @@ function readDismissed() {
   }
 }
 
-// Shows this week's announcements (from src/data/announcements.js) with a close button.
-// Otherwise, or once closed, shows the everyday "Reservations by phone" line.
+// Top banner. When there are announcements (src/data/announcements.js), they scroll
+// across together with the everyday "Reservations by phone" line. Hovering pauses it,
+// and the ✕ hides the announcements, leaving just the phone line.
 export default function AnnouncementBar() {
   const active = activeAnnouncements();
   const key = active.map((a) => a.message).join('|');
@@ -29,23 +30,41 @@ export default function AnnouncementBar() {
     }
   };
 
+  if (!showSeasonal) {
+    return (
+      <aside className="announcement" aria-label="Announcement">
+        {business.announcement}
+      </aside>
+    );
+  }
+
+  const messages = [...active.map((a) => a.message), business.announcement];
+  // Each half of the track repeats the messages so it is wider than big screens.
+  const items = (half) =>
+    [0, 1, 2].flatMap((copy) =>
+      messages.map((m) => {
+        const hidden = half > 0 || copy > 0;
+        return (
+          <li key={`${half}-${copy}-${m}`} aria-hidden={hidden || undefined}>
+            {m}
+          </li>
+        );
+      }),
+    );
+
   return (
-    <aside className={showSeasonal ? 'announcement announcement-seasonal' : 'announcement'} aria-label="Announcement">
-      {showSeasonal ? (
-        <>
-          <ul>
-            {active.map((a) => (
-              <li key={a.message}>{a.message}</li>
-            ))}
-          </ul>
-          <button type="button" className="announcement-close" onClick={dismiss}>
-            <span aria-hidden="true">✕</span>
-            <span className="sr-only">Close announcement</span>
-          </button>
-        </>
-      ) : (
-        business.announcement
-      )}
+    <aside className="announcement announcement-seasonal" aria-label="Announcement">
+      <div className="ticker">
+        {/* The list is drawn twice so the scroll loops without a gap. Screen readers get it once. */}
+        <ul className="ticker-track">
+          {items(0)}
+          {items(1)}
+        </ul>
+      </div>
+      <button type="button" className="announcement-close" onClick={dismiss}>
+        <span aria-hidden="true">✕</span>
+        <span className="sr-only">Close announcement</span>
+      </button>
     </aside>
   );
 }

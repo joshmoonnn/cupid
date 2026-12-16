@@ -95,6 +95,7 @@ describe('announcements', () => {
     renderAt('/');
     const bar = screen.getByRole('complementary', { name: /announcement/i });
     expect(bar).toHaveTextContent(/closed dec 24 and 25/i);
+    expect(bar).toHaveTextContent(/reservations by phone only/i);
     fireEvent.click(screen.getByRole('button', { name: /close announcement/i }));
     expect(bar).toHaveTextContent(/reservations by phone only/i);
     vi.useRealTimers();

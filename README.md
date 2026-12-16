@@ -48,7 +48,8 @@ Placeholders to replace are marked `TODO` (prices, About text).
 
 Edit `src/data/announcements.js`. Each entry has a `message`, a `start` and an `end`
 date (`'YYYY-MM-DD'`, both included). It shows at the top of every page between those
-dates and hides itself afterwards. Visitors can close it with ✕. When nothing is
+dates and hides itself afterwards. While one is showing, the banner scrolls the
+announcements together with the phone line (hover to pause). Visitors can close it with ✕. When nothing is
 scheduled, the banner shows the "Reservations by phone" line from `business.js`.
 
 ### Search engines (SEO)
