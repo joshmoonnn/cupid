@@ -47,8 +47,7 @@ export default function Home() {
             Looking for a dog groomer near you? {business.name} is on {street} in {city}, right on
             the Orange County and LA County line. Pet parents from all over North OC visit us,
             including Fullerton, Brea, Buena Park, and Yorba Linda, along with neighbors from
-            Whittier and La Mirada. From small breeds to big fluffy coats, we groom every dog by
-            hand with plenty of patience.
+            Whittier and La Mirada.
           </p>
         </div>
       </section>

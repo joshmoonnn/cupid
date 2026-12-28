@@ -13,7 +13,7 @@ export const announcements = [
   {
     message: 'Closed Dec 24 and 25. Happy holidays from Cupid Doggie Spa!',
     start: '2026-12-15',
-    end: '2026-12-25',
+    end: '2027-1-25',
   },
 ];
 

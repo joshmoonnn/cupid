@@ -26,8 +26,8 @@ export default function About() {
             each visit feels calm and comfortable, from the first bath to the final brush.
           </p>
           <p>
-            Whether your dog needs a full makeover or a quick freshen up, we would love to meet
-            you both. We are proud to be a small, local groomer serving La Habra and North Orange
+            If you are a first time visitor, we would love to meet
+            you both and see if we are the right fit for both of us. We are proud to be a small, local groomer serving La Habra and North Orange
             County families.
           </p>
           {yelp && (
